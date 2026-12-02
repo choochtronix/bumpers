@@ -22,6 +22,7 @@ export const GEAR_INDEX_REGIONS = [
       "yahoo-fleamarket",
       "rakuma",
       "digimart",
+      "echigoya",
       "offmall",
       "five-g",
       "implant4",

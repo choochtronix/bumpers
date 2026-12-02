@@ -12,6 +12,7 @@ globalThis.BRRTZ_REGION_CONFIG = (() => {
         "yahoo-fleamarket",
         "rakuma",
         "digimart",
+        "echigoya",
         "qsic",
         "reverb",
         "jimoty",

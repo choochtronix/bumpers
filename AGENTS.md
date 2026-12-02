@@ -59,6 +59,7 @@ must retain the actual currency (JPY, USD or GBP), independent of display region
 | `yahoo-fleamarket` | Yahoo Fleamarket | japan | Live |
 | `rakuma` | Rakuma | japan | Live, image proxy required |
 | `digimart` | Digimart | japan | Assist; Cloudflare blocks automated search |
+| `echigoya` | Echigoya Music | japan | Live; direct MakeShop search with local title filtering |
 | `offmall` | OFFMALL | japan | Live |
 | `hardoff` | Hard Off | japan | Alias for OFFMALL connector |
 | `five-g` | Five G | japan | Live, lower volume |

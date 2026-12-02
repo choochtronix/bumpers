@@ -88,6 +88,7 @@ const ALERT_EVENTS_FILE = join(DATA_DIR, "saved-search-alert-events.json");
 const CURATION_NOISE_INBOX_FILE = join(ROOT, "ops", "curation", "noise-inbox.jsonl");
 const DIGIMART_BASE_URL = "https://www.digimart.net";
 const DIGIMART_ASSIST_MESSAGE = "Digimart Assist is active. Brrtz is not querying Digimart automatically; open the prepared Digimart search instead.";
+const ECHIGOYA_BASE_URL = "https://www.echigoyamusic.com";
 const FIVE_G_BASE_URL = "https://fiveg.net";
 const IMPLANT4_BASE_URL = "https://shop.implant4.com";
 const JIMOTY_BASE_URL = "https://jmty.jp";
@@ -1229,6 +1230,7 @@ function getSourceHealthSearchFn(sourceId) {
   return {
     "ebay-us": searchEbayUs,
     "ebay-uk": searchEbayUk,
+    echigoya: searchEchigoya,
     "five-g": searchFiveG,
     implant4: searchImplant4,
     jimoty: searchJimoty,
@@ -2195,6 +2197,7 @@ async function handleSearch(url, response) {
   }
   const regionCurrency = getRegionCurrency(regionId);
   const wantsDigimart = sources.length === 0 || sources.includes("digimart");
+  const wantsEchigoya = sources.length === 0 || sources.includes("echigoya");
   const wantsFiveG = sources.length === 0 || sources.includes("five-g");
   const wantsImplant4 = sources.length === 0 || sources.includes("implant4");
   const wantsQsic = sources.length === 0 || sources.includes("qsic");
@@ -2223,7 +2226,7 @@ async function handleSearch(url, response) {
   const wantsYahooFleamarket = sources.length === 0 || sources.includes("yahoo-fleamarket");
   const startedAt = new Date();
 
-  if ((!wantsDigimart && !wantsFiveG && !wantsImplant4 && !wantsQsic && !wantsCraigslistSfbay && !wantsCraigslistLa && !wantsCraigslistEast && !wantsEbayUs && !wantsEbayUk && !wantsSweetwaterUsed && !wantsGuitarCenterUsed && wantedBayAreaStoreSources.length === 0 && !wantsMainDrag && !wantsRogueMusic && !wantsThreeWave && !wantsAltoMusic && !wantsToneTweakers && wantedEastCoastStoreSources.length === 0 && !wantsJimoty && !wantsMercari && !wantsOffmall && !wantsRakuma && !wantsReverb && !wantsReverbUs && !wantsReverbUk && !wantsYahooAuctions && !wantsYahooFleamarket) || terms.length === 0) {
+  if ((!wantsDigimart && !wantsEchigoya && !wantsFiveG && !wantsImplant4 && !wantsQsic && !wantsCraigslistSfbay && !wantsCraigslistLa && !wantsCraigslistEast && !wantsEbayUs && !wantsEbayUk && !wantsSweetwaterUsed && !wantsGuitarCenterUsed && wantedBayAreaStoreSources.length === 0 && !wantsMainDrag && !wantsRogueMusic && !wantsThreeWave && !wantsAltoMusic && !wantsToneTweakers && wantedEastCoastStoreSources.length === 0 && !wantsJimoty && !wantsMercari && !wantsOffmall && !wantsRakuma && !wantsReverb && !wantsReverbUs && !wantsReverbUk && !wantsYahooAuctions && !wantsYahooFleamarket) || terms.length === 0) {
     sendJson(response, 200, { listings: [], meta: createSearchMeta(startedAt, [], [], terms, { categoryIntent }) });
     return;
   }
@@ -2235,6 +2238,12 @@ async function handleSearch(url, response) {
 
   if (wantsDigimart) {
     sourceTasks.push(Promise.resolve(createManualDigimartSourceResult(terms)));
+  }
+
+  if (wantsEchigoya) {
+    sourceTasks.push(searchSourceTerms("echigoya", terms, searchEchigoya, {
+      maxTerms: 3,
+    }));
   }
 
   if (wantsFiveG) {
@@ -2847,6 +2856,7 @@ function getUsBrowseTerms(categoryIntent) {
 function createJapanBrowseSourceTasks(categoryIntent, page) {
   const terms = getJapanBrowseTerms(categoryIntent);
   const sourceSearchers = {
+    echigoya: searchEchigoya,
     "five-g": searchFiveG,
     implant4: searchImplant4,
     qsic: searchQsic,
@@ -3169,6 +3179,39 @@ async function searchFiveG(term) {
   }
 
   return parseFiveG(await decodeResponseBody(response));
+}
+
+async function searchEchigoya(term, context = {}) {
+  const browseCategoryPath = getEchigoyaBrowseCategoryPath(context.categoryIntent, term);
+  const url = new URL(browseCategoryPath || "/view/search", ECHIGOYA_BASE_URL);
+  if (!browseCategoryPath) url.searchParams.set("search_keyword", term);
+
+  const response = await fetch(url, {
+    headers: {
+      "user-agent": USER_AGENT,
+      "accept-language": "ja,en-US;q=0.9,en;q=0.8",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Echigoya responded with ${response.status}`);
+  }
+
+  const listings = parseEchigoya(await decodeResponseBody(response));
+  return browseCategoryPath
+    ? listings
+    : listings.filter((listing) => echigoyaListingMatchesTerm(listing, term));
+}
+
+function getEchigoyaBrowseCategoryPath(categoryIntent = "", term = "") {
+  if (!categoryIntent) return "";
+  if (categoryIntent === "all") {
+    return /リズム|ドラム/.test(normalizeText(term)) ? "/view/category/ct138" : "/view/category/ct136";
+  }
+  if (["drum-machines", "samplers", "sequencers", "pro-audio"].includes(categoryIntent)) return "/view/category/ct138";
+  if (categoryIntent === "modular") return "/view/category/ct445";
+  if (categoryIntent === "effects-pedals") return "/view/category/ct45";
+  return "/view/category/ct136";
 }
 
 async function searchQsic(term) {
@@ -4293,6 +4336,53 @@ function parseFiveG(html) {
       image,
     };
   }).filter((listing) => listing.id !== "five-g-" && listing.title && listing.url && listing.price > 0);
+}
+
+function echigoyaListingMatchesTerm(listing, term) {
+  const normalizeMatchText = (value) => normalizeText(value)
+    .replace(/[‐‑‒–—―_\/]+/g, " ")
+    .replace(/[^\p{L}\p{N}\s]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const titleTokens = normalizeMatchText(listing?.title || "").split(" ").filter(Boolean);
+  const tokens = normalizeMatchText(term).split(" ").filter(Boolean);
+  return tokens.length === 0 || tokens.every((token) => titleTokens.some((titleToken) => (
+    titleToken === token
+    || titleToken.endsWith(token)
+    || (token.length >= 5 && titleToken.startsWith(token))
+  )));
+}
+
+function parseEchigoya(html) {
+  const itemList = matchOne(html, /<ul class="item-list">([\s\S]*?)<\/ul>/i) || "";
+  const blocks = splitHtmlBlocks(itemList, /<li>/g);
+
+  return blocks.map((block) => {
+    if (/<p class="item-soldout">\s*SOLD OUT\s*<\/p>/i.test(block)) return null;
+
+    const href = readAttributeFromPattern(block, /<p class="item-name">\s*<a[^>]+href="([^"]+)"/i)
+      || readAttributeFromPattern(block, /<a[^>]+href="([^"]*\/view\/item\/[^"]+)"/i);
+    const url = normalizeRelativeUrl(href, ECHIGOYA_BASE_URL);
+    const rawId = url.match(/\/view\/item\/([^/?#]+)/)?.[1] || href;
+    const title = cleanText(matchOne(block, /<p class="item-name">\s*<a[^>]*>([\s\S]*?)<\/a>\s*<\/p>/i));
+    const image = normalizeRelativeUrl(readAttributeFromPattern(block, /<div class="item-list-image">[\s\S]*?<img[^>]+src="([^"]+)"/i), ECHIGOYA_BASE_URL);
+    const price = parseYenPrice(matchOne(block, /<p class="price">([\s\S]*?)<\/p>/i));
+    const category = cleanText(matchOne(block, /<p class="item-category">([\s\S]*?)<\/p>/i));
+
+    return {
+      id: `echigoya-${rawId}`,
+      source: "echigoya",
+      region: "japan",
+      currency: "JPY",
+      title,
+      price,
+      condition: category.includes("中古") ? "Used" : "Listed",
+      shop: "Echigoya Music",
+      listedAt: "",
+      url,
+      image,
+    };
+  }).filter((listing) => listing && listing.id !== "echigoya-" && listing.title && listing.url && listing.price > 0);
 }
 
 function parseQsic(html) {

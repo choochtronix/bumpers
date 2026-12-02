@@ -144,7 +144,7 @@ export function estimateNoiseScore({ title, description, brand, model, category,
 
 export function estimateTrustScore({ sourceId, price, imageUrls, sellerName }) {
   let score = 50;
-  if (["digimart", "offmall", "five-g", "implant4", "reverb"].includes(sourceId)) score += 18;
+  if (["digimart", "echigoya", "offmall", "five-g", "implant4", "reverb"].includes(sourceId)) score += 18;
   if (["mercari", "rakuma", "yahoo-fleamarket", "jimoty"].includes(sourceId)) score -= 4;
   if (price.amount) score += 8;
   if (imageUrls.length > 0) score += 8;
@@ -182,7 +182,7 @@ function inferCurrency(regionId) {
 }
 
 function inferSellerType(sellerName, sourceId) {
-  if (["digimart", "offmall", "five-g", "implant4"].includes(sourceId)) return "shop";
+  if (["digimart", "echigoya", "offmall", "five-g", "implant4"].includes(sourceId)) return "shop";
   if (sellerName) return "individual";
   return "unknown";
 }

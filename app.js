@@ -4,6 +4,7 @@ const SOURCES = [
   { id: "yahoo-fleamarket", label: "Yahoo Fleamarket", icon: "Yf", color: "blue", logo: "assets/logos/ICONS/yahoo_flea_ic.svg" },
   { id: "rakuma", label: "Rakuma", icon: "Ra", color: "green", logo: "assets/logos/ICONS/rakuma_ic.svg" },
   { id: "digimart", label: "Digimart", icon: "D", color: "blue" },
+  { id: "echigoya", label: "Echigoya", icon: "Ec", color: "rose" },
   { id: "qsic", label: "Qsic", icon: "Qs", color: "blue" },
   { id: "reverb", label: "Reverb", icon: "Rv", color: "orange" },
   { id: "reverb-us", label: "Reverb US", icon: "Rv", color: "orange" },
@@ -34,8 +35,8 @@ const SOURCES = [
 ];
 
 const LEGACY_DEFAULT_SOURCE_IDS = ["mercari", "yahoo-auctions", "yahoo-fleamarket", "rakuma", "digimart", "qsic", "offmall", "five-g", "implant4", "hardoff"];
-const LIVE_SOURCE_IDS = ["mercari", "yahoo-auctions", "yahoo-fleamarket", "rakuma", "digimart", "qsic", "reverb", "reverb-us", "reverb-uk", "ebay-us", "ebay-uk", "sweetwater-used", "guitar-center-used", "craigslist-sfbay", "robotspeak", "mission-synths", "starving-musician", "bananas-at-large", "gelb-music", "craigslist-la", "craigslist-east", "main-drag", "rogue-music", "three-wave", "alto-music", "tone-tweakers", "pro-audio-star", "jimoty", "offmall", "five-g", "implant4", "hardoff"];
-const LIVE_SOURCE_DISPLAY_ORDER = ["robotspeak", "mission-synths", "starving-musician", "bananas-at-large", "gelb-music", "craigslist-sfbay", "craigslist-la", "craigslist-east", "main-drag", "rogue-music", "three-wave", "alto-music", "tone-tweakers", "pro-audio-star", "reverb-us", "ebay-us", "reverb-uk", "ebay-uk", "sweetwater-used", "guitar-center-used", "yahoo-auctions", "yahoo-fleamarket", "digimart", "qsic", "reverb", "jimoty", "offmall", "five-g", "implant4", "hardoff", "mercari", "rakuma"];
+const LIVE_SOURCE_IDS = ["mercari", "yahoo-auctions", "yahoo-fleamarket", "rakuma", "digimart", "echigoya", "qsic", "reverb", "reverb-us", "reverb-uk", "ebay-us", "ebay-uk", "sweetwater-used", "guitar-center-used", "craigslist-sfbay", "robotspeak", "mission-synths", "starving-musician", "bananas-at-large", "gelb-music", "craigslist-la", "craigslist-east", "main-drag", "rogue-music", "three-wave", "alto-music", "tone-tweakers", "pro-audio-star", "jimoty", "offmall", "five-g", "implant4", "hardoff"];
+const LIVE_SOURCE_DISPLAY_ORDER = ["robotspeak", "mission-synths", "starving-musician", "bananas-at-large", "gelb-music", "craigslist-sfbay", "craigslist-la", "craigslist-east", "main-drag", "rogue-music", "three-wave", "alto-music", "tone-tweakers", "pro-audio-star", "reverb-us", "ebay-us", "reverb-uk", "ebay-uk", "sweetwater-used", "guitar-center-used", "yahoo-auctions", "yahoo-fleamarket", "digimart", "echigoya", "qsic", "reverb", "jimoty", "offmall", "five-g", "implant4", "hardoff", "mercari", "rakuma"];
 const SOURCE_SEARCH_CONTEXT_TRUST_IDS = new Set(["craigslist-sfbay", "craigslist-la", "craigslist-east"]);
 const CATEGORY_SEARCH_CONTEXT_IDS = new Set(["reverb", "reverb-us", "reverb-uk"]);
 const REGION_CONFIG = typeof window !== "undefined" ? window.BRRTZ_REGION_CONFIG : null;
@@ -534,6 +535,7 @@ const BRAND_RECIPE_TEMPLATE = {
     "yahoo-fleamarket",
     "rakuma",
     "digimart",
+    "echigoya",
     "qsic",
     "reverb",
     "offmall",
@@ -1205,6 +1207,7 @@ const SOURCE_ACCENT_TOKENS = {
   "yahoo-fleamarket": "--source-yahoo-fleamarket",
   rakuma: "--source-rakuma",
   digimart: "--source-digimart",
+  echigoya: "--source-echigoya",
   qsic: "--source-qsic",
   reverb: "--source-reverb",
   "reverb-us": "--source-reverb",
@@ -1253,6 +1256,7 @@ const SOURCE_METADATA_ALIASES = {
   "yahoo-fleamarket": ["Yahoo Fleamarket", "Yahooフリマ", "PayPayフリマ"],
   rakuma: ["Rakuma", "ラクマ"],
   digimart: ["Digimart", "デジマート"],
+  echigoya: ["Echigoya", "Echigoya Music", "えちごやミュージック"],
   qsic: ["Qsic", "Qsic.jp", "キュージック"],
   reverb: ["Reverb", "Reverb.com"],
   "reverb-us": ["Reverb US", "Reverb", "Reverb.com"],
@@ -8160,6 +8164,10 @@ function createLiveSearchGroups(profile) {
     groups.push({ id: "digimart", sources: ["digimart"] });
   }
 
+  if (selectedSources.has("echigoya")) {
+    groups.push({ id: "echigoya", sources: ["echigoya"] });
+  }
+
   if (selectedSources.has("qsic")) {
     groups.push({ id: "qsic", sources: ["qsic"] });
   }
@@ -13865,7 +13873,7 @@ function hydrateSourceSelection(sources, regionId = appSettings?.regionId) {
   const hadEveryLegacyDefault = LEGACY_DEFAULT_SOURCE_IDS.every((source) => selectedSources.includes(source));
 
   if (getRegionById(regionId).id === "japan" && hadEveryLegacyDefault) {
-    ["reverb", "jimoty"].forEach((source) => {
+    ["reverb", "jimoty", "echigoya"].forEach((source) => {
       if (!selectedSources.includes(source)) selectedSources.push(source);
     });
   }

@@ -13,6 +13,7 @@ const sourceVariables = {
   yahooFleamarket: "source-yahoo-fleamarket",
   rakuma: "source-rakuma",
   digimart: "source-digimart",
+  echigoya: "source-echigoya",
   reverb: "source-reverb",
   ebay: "source-ebay",
   sweetwater: "source-sweetwater",

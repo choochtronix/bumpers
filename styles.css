@@ -6154,6 +6154,12 @@ body[data-theme="dark"] [data-tooltip]::after {
   --source-solid-mark: var(--source-five-g);
 }
 
+.source-filter-button[data-source="echigoya"] {
+  --source-solid: var(--source-echigoya);
+  --source-solid-ink: var(--source-ink-on-color);
+  --source-solid-mark: var(--source-echigoya);
+}
+
 .source-filter-button[data-source="implant4"] {
   --source-solid: var(--source-implant4);
   --source-solid-ink: var(--source-ink-on-color);
@@ -8309,6 +8315,10 @@ body[data-theme="dark"] .gear-browser-loader-copy span {
 
 .source-avatar[data-source="five-g"] {
   background: var(--source-five-g);
+}
+
+.source-avatar[data-source="echigoya"] {
+  background: var(--source-echigoya);
 }
 
 .source-avatar[data-source="implant4"] {

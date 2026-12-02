@@ -112,7 +112,7 @@ The current user-facing regions are defined in `regions.js`:
 
 | Region | Currency | Current source groups |
 | --- | --- | --- |
-| Japan | JPY | Mercari, Yahoo Auctions, Yahoo Fleamarket, Rakuma, Digimart assist, Reverb Japan, Jimoty, OFFMALL/Hard Off, Five G, implant4 |
+| Japan | JPY | Mercari, Yahoo Auctions, Yahoo Fleamarket, Rakuma, Digimart assist, Echigoya Music, Reverb Japan, Jimoty, OFFMALL/Hard Off, Five G, implant4 |
 | Bay Area | USD | Robot Speak, Mission Synths, Starving Musician, Bananas at Large, Gelb Music, Craigslist assist, Reverb US, eBay US, Sweetwater assist, Guitar Center assist |
 | Los Angeles | USD | Craigslist assist, Reverb US, eBay US, Sweetwater assist, Guitar Center assist |
 | East Coast | USD | Main Drag, Rogue Music, Three Wave, Alto Music, Tone Tweakers, ProAudioStar assist, Craigslist assist, Reverb US, eBay US |

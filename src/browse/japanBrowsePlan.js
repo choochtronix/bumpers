@@ -11,6 +11,7 @@ const JAPAN_BROWSE_TERMS = Object.freeze({
 
 export const JAPAN_BROWSE_SOURCE_IDS = Object.freeze([
   "digimart",
+  "echigoya",
   "five-g",
   "implant4",
   "qsic",

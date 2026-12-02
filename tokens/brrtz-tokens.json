@@ -83,6 +83,7 @@
     "yahooFleamarket": { "$type": "color", "$value": "#1f73e8" },
     "rakuma": { "$type": "color", "$value": "#12a05c" },
     "digimart": { "$type": "color", "$value": "#0a62b7" },
+    "echigoya": { "$type": "color", "$value": "#b13b57" },
     "reverb": { "$type": "color", "$value": "#f47a20" },
     "ebay": { "$type": "color", "$value": "#0064d2" },
     "sweetwater": { "$type": "color", "$value": "#1f75bc" },

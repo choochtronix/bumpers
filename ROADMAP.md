@@ -104,6 +104,7 @@ Candidate sources:
 - Yahoo Auctions
 - Rakuma
 - Digimart
+- Echigoya Music
 - OFFMALL / Hard Off
 - Yahoo Fleamarket
 - Reverb Japan listings
